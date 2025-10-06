@@ -143,20 +143,7 @@ tbl_short <- tbl_cleaned %>%
     .groups = "drop"
   )
 
-# lange Artikel bleiben unverändert
-tbl_long <- tbl_cleaned %>%
-  filter(word_count >= 50)
-
-# wieder zusammenfügen
-tbl_cleaned_fused <- bind_rows(tbl_long, tbl_short) %>%
-  arrange(date) %>%
-  mutate(doc_id = row_number())   # neue laufende ID vergeben
-
-##############
-
-#Filtering articles with less than 50 Words:
-tbl_cleaned_filtered <- tbl_cleaned %>% 
-  filter(word_count >= 50)  
+# 
 
 print(paste("After removing the documents,that had less then 50 words, from the Dataset,", nrow(tbl_cleaned_filtered), "articles remain."))
 print(paste(nrow(tbl_cleaned) - nrow(tbl_cleaned_filtered), "documnets were removed from the Dataset."))
